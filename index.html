@@ -2,25 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>HCF Dummy - Home</title>
+  <title>Dummy Insurance - Home</title>
 </head>
 <body>
-  <h1>Welcome to HCF Insurance (Dummy)</h1>
-  <nav>
-    <a href="index.html">Home</a> |
-    <a href="about.html">About</a> |
-    <a href="health.html">Health Insurance</a> |
-    <a href="contact.html">Contact</a>
-  </nav>
-  <p>This is a dummy homepage to simulate analytics tagging.</p>
+  <h1>Welcome to Dummy Insurance</h1>
+  <p>Select your insurance products.</p>
+  <a href="product.html"><button>See Products</button></a>
 
-  <!-- Example Google Analytics tag (hardcoded, dummy) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXX-Y"></script>
+  <!-- --- ANALYTICS TAGS --- -->
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXX-X"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'UA-XXXXX-Y');
+    gtag('config', 'UA-XXXXXX-X');
+    console.log("GA fired");
   </script>
+
+  <!-- Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXX"></script>
+  <script>
+    gtag('event', 'page_view', { 'send_to': 'AW-XXXXXX' });
+    console.log("Google Ads fired");
+  </script>
+
+  <!-- Bing UET -->
+  <script>
+    console.log("Bing UET fired");
+  </script>
+
+  <!-- Facebook Pixel -->
+  <script>
+    console.log("FB Pixel fired");
+  </script>
+
+  <!-- TikTok Pixel -->
+  <script>
+    console.log("TikTok Pixel fired");
+  </script>
+
+  <!-- Finder / other tags -->
+  <script>
+    console.log("Finder tag fired");
+  </script>
+
 </body>
 </html>

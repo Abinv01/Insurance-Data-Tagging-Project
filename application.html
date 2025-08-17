@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Application Form</title>
+</head>
+<body>
+  <h1>Application Form</h1>
+  <form id="appForm">
+    <input type="text" name="name" placeholder="Name" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="submit" value="Submit">
+  </form>
+
+  <script>
+    document.getElementById('appForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      console.log("GA Conversion fired");
+      console.log("FB Conversion fired");
+      alert("Form submitted! Conversion tracked.");
+    });
+  </script>
+</body>
+</html>

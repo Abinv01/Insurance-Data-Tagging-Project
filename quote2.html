@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quote Step 2</title>
+</head>
+<body>
+  <h1>Quote Step 2</h1>
+  <p id="productSelected"></p>
+  <a href="quote3.html"><button>Next Step</button></a>
+
+  <script>
+    // Capture product from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const product = urlParams.get('product');
+    document.getElementById('productSelected').innerText = "Product: " + product;
+
+    // Fire tags
+    console.log("GA Step 2 fired for product: " + product);
+    console.log("FB Pixel Step 2 fired for product: " + product);
+  </script>
+</body>
+</html>
