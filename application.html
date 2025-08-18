@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Application Page</title>
-
-<!-- ===== HARD-CODED TAGS: GA4, META, TIKTOK, BING UET ===== -->
+  <title>Application - HCF Mock</title>
+  <!-- Example Ad Tags bundle -->
+  <!-- ===== HARD-CODED TAGS: GA4, META, TIKTOK, BING UET ===== -->
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
@@ -67,45 +66,58 @@
   function pushADL(evt){ window.adobeDataLayer.push(evt); try{console.log("ADL:", evt);}catch(e){} }
 </script>
 
-  <script src="ad-tags-bundle.js"></script>
+  <script src="https://example.com/ad-tags-bundle.js"></script>
 </head>
 <body>
-  <h1>Health Cover Application</h1>
-
+  <h1>Apply Now</h1>
   <form id="applicationForm">
-    <label for="product">Product:</label>
-    <select id="product" name="product">
-      <option value="health">Health</option>
-      <option value="dental">Dental</option>
-      <option value="vision">Vision</option>
-    </select>
-    <br><br>
+    <fieldset>
+      <legend>Personal Information</legend>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required><br><br>
 
-    <label for="tier">Tier:</label>
-    <select id="tier" name="tier">
-      <option value="standard">Standard</option>
-      <option value="premium">Premium</option>
-      <option value="family">Family</option>
-    </select>
-    <br><br>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required><br><br>
 
-    <label for="value">Estimated Value:</label>
-    <input type="number" id="value" name="value" value="100">
-    <br><br>
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" name="phone" required><br><br>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" name="dob" required><br><br>
+    </fieldset>
+
+    <fieldset>
+      <legend>Selected Product</legend>
+      <p id="productInfo"></p>
+    </fieldset>
 
     <button type="submit">Submit Application</button>
   </form>
 
   <script>
+    // Grab product info from query params
+    const qp = new URLSearchParams(window.location.search);
+    const product = qp.get("product") || "Health";
+    const tier = qp.get("tier") || "Standard";
+    const value = qp.get("value") || "100";
+
+    // Show product info on page
+    document.getElementById("productInfo").innerText =
+      `Product: ${product}, Tier: ${tier}, Value: $${value}`;
+
+    // Handle form submission
     document.getElementById("applicationForm").addEventListener("submit", function(e) {
       e.preventDefault();
 
-      const product = document.getElementById("product").value;
-      const tier = document.getElementById("tier").value;
-      const value = document.getElementById("value").value || 100;
+      // Collect user input
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const dob = document.getElementById("dob").value;
 
-      // Redirect with query params
-      window.location.href = `confirmation.html?product=${encodeURIComponent(product)}&tier=${encodeURIComponent(tier)}&value=${encodeURIComponent(value)}`;
+      // Redirect to confirmation with all params
+      window.location.href =
+        `confirmation.html?product=${encodeURIComponent(product)}&tier=${encodeURIComponent(tier)}&value=${encodeURIComponent(value)}&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&dob=${encodeURIComponent(dob)}`;
     });
   </script>
 </body>
