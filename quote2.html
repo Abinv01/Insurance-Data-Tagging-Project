@@ -4,70 +4,68 @@
   <meta charset="UTF-8">
   <title>Quote Step 2</title>
   <link rel="stylesheet" href="assets/style.css">
-  <!-- Facebook Pixel Code -->
+  <!-- ===== HARD-CODED TAGS: GA4, META, TIKTOK, BING UET ===== -->
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n; n.push=n; n.loaded=!0; n.version='2.0';
-  n.queue=[]; t=b.createElement(e); t.async=!0;
-  t.src=v; s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '2359731760792388'); // Replace with your Pixel ID
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'META_PIXEL_ID');
   fbq('track', 'PageView');
 </script>
 <noscript>
   <img height="1" width="1" style="display:none"
-       src="https://www.facebook.com/tr?id=2359731760792388&ev=PageView&noscript=1"/>
+       src="https://www.facebook.com/tr?id=META_PIXEL_ID&ev=PageView&noscript=1"/>
 </noscript>
-<!-- End Facebook Pixel Code -->
-<!-- TikTok Pixel Code -->
+
+<!-- TikTok Pixel -->
 <script>
-  !function (w, d, t) {
-    w.TiktokAnalyticsObject=t;
-    var ttq=w[t]=w[t]||[];
-    ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie"];
-    ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0))) }};
-    for(var i=0;i<ttq.methods.length;i++) ttq.setAndDefer(ttq,ttq.methods[i]);
-    ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)
-      ttq.setAndDefer(e,ttq.methods[n]);return e};
-    ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";
-      ttq._i=ttq._i||{}; ttq._i[e]=[]; ttq._i[e]._u=i; ttq._t=ttq._t||{}; ttq._t[e]=+new Date;
-      ttq._o=ttq._o||{}; ttq._o[e]=n||{}; var o=d.createElement("script");
-      o.type="text/javascript"; o.async=!0; o.src=i+"?sdkid="+e+"&lib="+t;
-      var a=d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(o,a)};
-    ttq.load('YOUR_TIKTOK_PIXEL_ID'); // Replace with your TikTok Pixel ID
-    ttq.page();
-  }(window, document, 'ttq');
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var tt=w[t]=w[t]||[];
+  tt.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie"];
+  tt.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat([].slice.call(arguments,0))) }};
+  for(var i=0;i<tt.methods.length;i++) tt.setAndDefer(tt,tt.methods[i]);
+  tt.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";
+    tt._i=tt._i||{};tt._i[e]=[];tt._i[e]._u=i;tt._t=tt._t||{};tt._t[e]=+new Date;
+    tt._o=tt._o||{};tt._o[e]=n||{};var o=d.createElement("script");
+    o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;
+    var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+  tt.load('TIKTOK_PIXEL_ID'); tt.page();
+}(window, document, 'ttq');
 </script>
-<!-- End TikTok Pixel Code -->
-<!-- Bing UET Tag -->
+
+<!-- Bing UET -->
 <script>
 (function(w,d,t,r,u){
-  var f,n,i;w[u]=w[u]||[],f=function(){
-    var o={ti:"YOUR_UET_TAG_ID"};
-    o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")
-  },n=d.createElement(t),n.src=r,n.async=1,
-  n.onload=n.onreadystatechange=function(){
-    var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)
-  },i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)
+  var f,n,i;w[u]=w[u]||[];f=function(){var o={ti:"BING_UET_TAG_ID"};
+  o.q=w[u];w[u]=new UET(o);w[u].push("pageLoad")};
+  n=d.createElement(t);n.src=r;n.async=1;
+  n.onload=n.onreadystatechange=function(){var s=this.readyState;
+    s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)};
+  i=d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n,i);
 })(window,document,"script","//bat.bing.com/bat.js","uetq");
 </script>
-<noscript>
-  <img src="//bat.bing.com/action/0?ti=YOUR_UET_TAG_ID&Ver=2" height="0" width="0" style="display:none; visibility: hidden;" />
-</noscript>
-<!-- End Bing UET Tag -->
-<!-- Google Floodlight Tag -->
+<noscript><img src="//bat.bing.com/action/0?ti=BING_UET_TAG_ID&Ver=2"
+  height="0" width="0" style="display:none; visibility:hidden"/></noscript>
+
+<!-- ===== ADOBE-STYLE DATA LAYER (for enterprise mapping) ===== -->
 <script>
-var axel = Math.random() + "";
-var a = axel * 10000000000000;
-document.write('<iframe src="https://YOUR_SUBDOMAIN.fls.doubleclick.net/activityi;src=YOUR_SRC_ID;type=YOUR_TYPE;cat=YOUR_CAT;ord='+ a + '?" width="1" height="1" frameborder="0" style="display:none"></iframe>');
+  window.adobeDataLayer = window.adobeDataLayer || [];
+  // helper to push & log
+  function pushADL(evt){ window.adobeDataLayer.push(evt); try{console.log("ADL:", evt);}catch(e){} }
 </script>
-<noscript>
-<iframe src="https://YOUR_SUBDOMAIN.fls.doubleclick.net/activityi;src=YOUR_SRC_ID;type=YOUR_TYPE;cat=YOUR_CAT;ord=1?" width="1" height="1" frameborder="0" style="display:none"></iframe>
-</noscript>
-<!-- End Google Floodlight Tag -->
+
 
 </head>
 <body>
